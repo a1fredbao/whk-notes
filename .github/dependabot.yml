@@ -1,19 +1,9 @@
 version: 2
 updates:
-  - package-ecosystem: "bun"
-    directory: "/"
+  - package-ecosystem: bun
+    directory: /
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: weekly
     groups:
-      npm-non-major:
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-    open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-    ignore:
-      - dependency-name: "markdown-it-mathjax3"
+      bun-dependencies:
+        patterns: ["*"]
