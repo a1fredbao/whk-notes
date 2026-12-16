@@ -1,3 +1,7 @@
+---
+search: false
+---
+
 <!-- markdownlint-disable-file MD041 -->
 
 <script setup lang="ts">
