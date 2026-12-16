@@ -10,14 +10,35 @@ function resolveBase() {
 	return `/${base.replace(/^\/+|\/+$/g, "")}/`;
 }
 
+const base = resolveBase();
+
 // https://vitepress.dev/reference/site-config
 export default withMermaid({
-	base: resolveBase(),
+	base,
 	title: "Alfred's whk notes",
 	description: "An retired OIer",
 	lang: "zh-CN",
+	head: [
+		[
+			"link",
+			{ rel: "icon", href: `${base}favicon.ico`, sizes: "16x16 32x32 48x48" },
+		],
+		[
+			"link",
+			{ rel: "icon", type: "image/svg+xml", href: `${base}favicon.svg` },
+		],
+		[
+			"link",
+			{
+				rel: "apple-touch-icon",
+				sizes: "180x180",
+				href: `${base}apple-touch-icon.png`,
+			},
+		],
+	],
 	themeConfig: {
 		// https://vitepress.dev/reference/default-theme-config
+		logo: { src: "/favicon.svg", alt: "文化课笔记" },
 		nav: [
 			{ text: "主页", link: "/" },
 			{ text: "化学", link: "/chemistry" },
